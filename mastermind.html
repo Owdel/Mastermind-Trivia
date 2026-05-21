@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastermind Trivia — PLV BSIT</title>
+    <link r<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastermind Trivia — PLV BSIT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars" id="starsEl"></div>
+
+    <div class="modal-overlay" id="modal-gate">
+        <div class="modal">
+            <div class="modal-title">Welcome to Mastermind!</div>
+            <div class="modal-sub">How would you like to play?</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+                <div class="gate-card" id="gc-login" onclick="gateSelectMode('login')">
+                    <div style="font-size:1.8rem;margin-bottom:6px"><img src="Login.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"></div>
+                    <div style="font-size:0.78rem;font-weight:bold;letter-spacing:2px;color:#f0c040">Login</div>
+                    <div style="font-size:0.7rem;color:#8888aa;margin-top:5px;line-height:1.4">Profile · Scoreboard<br>Quiz History</div>
+                </div>
+                <div class="gate-card" id="gc-guest" onclick="gateSelectMode('guest')">
+                    <div style="font-size:1.8rem;margin-bottom:6px"><img src="About us.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"></div>
+                    <div style="font-size:0.78rem;font-weight:bold;letter-spacing:2px;color:#8888aa">Guest</div>
+                    <div style="font-size:0.7rem;color:#8888aa;margin-top:5px;line-height:1.4">Quick Start<br>Scores Not Tracked</div>
+                </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px">
+                <button class="btn-outline" style="padding:8px 16px;font-size:0.8rem" onclick="closeModal('modal-gate')">Cancel</button>
+                <button class="btn-success" style="padding:8px 16px;font-size:0.8rem" id="btn-gate-confirm" onclick="gateConfirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen active" id="screen-home">
+
+        <nav>
+		
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Mastermind Trivia</span>
+            <div class="nav-links">
+                <button class="nav-btn anav" onclick="goTo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Home</button>
+                <button class="nav-btn" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Scoreboard</button>
+                <button class="nav-btn" id="hn-profile" onclick="goTo('profile')" style="display:none">👤 Profile</button>
+                <button class="nav-btn" onclick="goTo('about')"><img src="About us.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">About</button>
+                <button class="nav-btn" id="hn-login" onclick="goTo('login')"><img src="Login.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Login</button>
+                <button class="nav-btn" id="hn-logout" onclick="doLogout()" style="display:none;color:#ff6b6b;border-color:rgba(255,107,107,.4)">🚪 Logout</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-badge">PLV BSIT Edition</div>
+            <h1 class="hero-title">MASTERMIND<br><span style="color:#ffffff">TRIVIA</span></h1>
+            <p class="hero-sub">Are you ready to test your brain?</p>
+            <div class="hero-div"></div>
+            <p class="hero-desc">Challenge yourself across your BSIT subjects with progressive difficulty. Earn points, track history, and climb the leaderboard!</p>
+            <button class="btn-start" onclick="openGateModal()">▶ &nbsp;Start Quiz</button>
+            
+            <div class="hero-stats">
+                <div class="stat"><div class="stat-num">4</div><div class="stat-label">Subjects</div></div>
+                <div class="stat"><div class="stat-num">60</div><div class="stat-label">Questions</div></div>
+                <div class="stat"><div class="stat-num">3</div><div class="stat-label">Phases</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-category">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;">  Mastermind Trivia</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Home</button>
+                <button class="nav-btn" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:10px; height:10px;">  Scoreboard</button>
+                <button class="nav-btn" id="cn-profile" onclick="goTo('profile')" style="display:none">👤 Profile</button>
+                <button class="nav-btn" onclick="goTo('about')"><img src="About us.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">About</button>
+                <button class="nav-btn" id="cn-login" onclick="goTo('login')"><img src="Login.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Login</button>
+                <button class="nav-btn" id="cn-logout" onclick="doLogout()" style="display:none;color:#ff6b6b;border-color:rgba(255,107,107,.4)">🚪 Logout</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+
+        <div class="page-content" style="max-width:860px">
+            <h2 class="page-title" id="cat-greeting">Choose a Subject</h2>
+            <p class="page-sub">Tap a subject to start immediately — quiz begins right away!</p>
+            
+            <div class="category-grid">
+                <div class="category-card" onclick="startQuiz('im')">
+                    <span class="cat-icon"><img src="Information Management.png" alt="DSA" class="app-logo-img" style="width:50px; height:50px;" >
+                    <div class="cat-name">Information<br>Management</div>
+                    <div class="cat-count" id="cnt-im">15 Questions</div>
+                </div>
+                <div class="category-card" onclick="startQuiz('networking')">
+                    <span class="cat-icon"><img src="Networking Technologies.png" alt="DSA" class="app-logo-img" style="width:50px; height:50px;" >
+                    <div class="cat-name">Networking<br>Technologies</div>
+                    <div class="cat-count" id="cnt-networking">15 Questions</div>
+                </div>
+                <div class="category-card" onclick="startQuiz('dsa')">
+                    <span class="cat-icon"><img src="Data Structure & Algorithms.png" alt="DSA" class="app-logo-img" style="width:50px; height:50px;" >
+                    <div class="cat-name">Data Structures<br>& Algorithms</div>
+                    <div class="cat-count" id="cnt-dsa">15 Questions</div>
+                </div>
+                <div class="category-card" onclick="startQuiz('multimedia')">
+                    <span class="cat-icon"><img src="Multimedia.png" alt="DSA" class="app-logo-img" style="width:50px; height:50px;" >
+                    <div class="cat-name">Multimedia<br>Systems</div>
+                    <div class="cat-count" id="cnt-multimedia">15 Questions</div>
+                </div>
+            </div>
+
+            <div class="prog-box">
+                <div class="prog-box-label">🧠 Progressive Difficulty Engine Enabled</div>
+                <div class="prog-phases">
+                    <div class="prog-phase easy">
+                        <div class="prog-phase-icon">🟢</div>
+                        <div class="prog-phase-name">Easy Phase</div>
+                        <div class="prog-phase-range">Q1 — Q5</div>
+                        <div class="prog-phase-time">30s · 10pts</div>
+                    </div>
+                    <div class="prog-arrow">➔</div>
+                    <div class="prog-phase medium">
+                        <div class="prog-phase-icon">🟡</div>
+                        <div class="prog-phase-name">Medium Phase</div>
+                        <div class="prog-phase-range">Q6 — Q10</div>
+                        <div class="prog-phase-time">20s · 15pts</div>
+                    </div>
+                    <div class="prog-arrow">➔</div>
+                    <div class="prog-phase hard">
+                        <div class="prog-phase-icon">🔴</div>
+                        <div class="prog-phase-name">Hard Phase</div>
+                        <div class="prog-phase-range">Q11 — Q15</div>
+                        <div class="prog-phase-time">10s · 25pts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-reviewer">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Trivia Briefing</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('category')">← Change Subject</button>
+            </div>
+        </nav>
+        <div class="page-content" style="max-width:600px">
+            <div style="text-align:center;margin-bottom:20px">
+                <span id="reviewer-icon" style="font-size:3.5rem;display:block;margin-bottom:10px">📚</span>
+                <h2 class="page-title" id="reviewer-title">Subject Review</h2>
+                <p class="page-sub" id="reviewer-sub">Read these key points before you start!</p>
+            </div>
+            <div class="mission-box" id="reviewer-body" style="font-size:0.92rem;background-color:#141432">
+                </div>
+            <button class="btn-gold" onclick="beginQuizAfterReview()">I am Ready — Start Quiz ▶</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-quiz">
+        <div class="ans-popup" id="ans-popup"></div>
+        <div class="quiz-wrap">
+            <div class="quiz-header">
+                <div class="quiz-meta">Player: <span id="q-player">Guest</span></div>
+                <div class="quiz-meta">Question: <span id="q-num">1</span>/<span id="q-total">15</span></div>
+                <div class="quiz-meta">Score: <span id="q-score" style="color:#00e5ff">0</span></div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="q-progress" style="width:0%"></div>
+            </div>
+            <div class="timer-box">
+                <span class="timer-num" id="timer-num">30</span>
+                <div>
+                    <div class="timer-label">Time Remaining</div>
+                    <div class="timer-diff" id="diff-label" style="color:#00e676">🟢 Easy — Q1–5</div>
+                </div>
+            </div>
+            <div class="question-box">
+                <div class="q-category" id="q-cat-label">SUBJECT</div>
+                <div class="q-text" id="q-text">Loading…</div>
+            </div>
+            <div class="options-grid" id="options-grid"></div>
+            <div class="score-bar">
+                <div class="score-label">Total Score</div>
+                <div class="score-val" id="q-score-big">0 pts</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-result">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;">  Mastermind Trivia</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')">Home</button>
+                <button class="nav-btn" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:10px; height:10px;">  Scoreboard</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+        <div class="result-wrap">
+            <div class="result-trophy" id="result-trophy">🏆</div>
+            <div class="result-grade" id="result-grade">Mastermind!</div>
+            <div class="result-score" id="result-score">0</div>
+            <div class="result-label">Points Earned</div>
+            <div class="result-stats">
+                <div class="result-stat"><div class="result-stat-num" id="res-correct">0</div><div class="result-stat-label">Correct</div></div>
+                <div class="result-stat"><div class="result-stat-num" id="res-wrong">0</div><div class="result-stat-label">Wrong</div></div>
+                <div class="result-stat"><div class="result-stat-num" id="res-pct">0%</div><div class="result-stat-label">Accuracy</div></div>
+                <div class="result-stat"><div class="result-stat-num" id="res-time">0s</div><div class="result-stat-label">Avg Time</div></div>
+            </div>
+            <div class="result-msg" id="result-msg">Great job!</div>
+            <div id="lb-notif" style="display:none;padding:10px 16px;border-radius:8px;font-size:0.82rem;font-weight:bold"></div>
+            <div class="result-btns">
+                <button class="btn-outline" onclick="goTo('category')">🔄 Play Again</button>
+                <button class="btn-outline" style="border-color:#00e5ff;color:#00e5ff" onclick="showReview()">📝 Review Answers</button>
+                <button class="btn-outline" onclick="goTo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-review">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Answers Review</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('result')">← Back to Result</button>
+                <button class="nav-btn" onclick="goTo('category')">Play Another</button>
+            </div>
+        </nav>
+        <div class="page-content" style="max-width:720px">
+            <h2 class="page-title">📝 Performance Review</h2>
+            <p class="page-sub" id="review-sub">Subject Breakdown</p>
+            <div id="review-body">
+                </div>
+            <button class="btn-gold" style="margin-top:10px" onclick="goTo('result')">Return to Summary</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-leaderboard">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Global Scoreboard</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Home</button>
+                <button class="nav-btn anav" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Scoreboard</button>
+                <button class="nav-btn" id="ln-profile" onclick="goTo('profile')" style="display:none">👤 Profile</button>
+                <button class="nav-btn" onclick="goTo('about')"><img src="About us.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">About</button>
+                <button class="nav-btn" id="ln-login" onclick="goTo('login')"><img src="Login.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;"> Login</button>
+                <button class="nav-btn" id="ln-logout" onclick="doLogout()" style="display:none;color:#ff6b6b;border-color:rgba(255,107,107,.4)">🚪 Logout</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+        <div class="page-content">
+            <h2 class="page-title"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Global Leaderboard</h2>
+            <p class="page-sub">Top performances recorded across PLV BSIT</p>
+            
+            <div class="lb-filter-row">
+                <button class="lb-filter-btn active" onclick="filterLeaderboard('all',this)">All Subjects</button>
+                <button class="lb-filter-btn" onclick="filterLeaderboard('im',this)"><img src="Information Management.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">IM</button>
+                <button class="lb-filter-btn" onclick="filterLeaderboard('networking',this)"><img src="Networking Technologies.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;"> Net</button>
+                <button class="lb-filter-btn" onclick="filterLeaderboard('dsa',this)"><img src="Data Structure & Algorithms.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">DSA</button>
+                <button class="lb-filter-btn" onclick="filterLeaderboard('multimedia',this)"><img src="Multimedia.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">MM</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="lb-table">
+                    <thead>
+                        <tr>
+                            <th style="width:70px">Rank</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Points</th>
+                            <th>Accuracy</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-tbody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-login">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;">Account Gateway</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')">Home</button>
+                <button class="nav-btn" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Scoreboard</button>
+                <button class="nav-btn anav" onclick="goTo('login')"><img src="Login.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Login</button>
+            </div>
+        </nav>
+        <div class="auth-wrap">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tab-login-btn" onclick="switchLoginTab('login')">Sign In</button>
+                    <button class="auth-tab" id="tab-register-btn" onclick="switchLoginTab('register')">Register</button>
+                </div>
+                
+                <div class="auth-form active" id="lform-login">
+                    <div class="input-wrap">
+                        <label>Username</label>
+                        <input type="text" id="l-user" placeholder="Enter username">
+                    </div>
+                    <div class="input-wrap" style="margin-bottom:20px">
+                        <label>Password</label>
+                        <input type="password" id="l-pass" placeholder="Enter password">
+                    </div>
+                    <button class="btn-gold" onclick="pageDoLogin()">Sign In ➔</button>
+                    <div class="feedback" id="l-fb"></div>
+                </div>
+
+                <div class="auth-form" id="lform-register">
+                    <div class="input-wrap">
+                        <label>Full Name</label>
+                        <input type="text" id="r-name" placeholder="Your display name">
+                    </div>
+                    <div class="input-wrap">
+                        <label>Username</label>
+                        <input type="text" id="r-user" placeholder="Choose username">
+                    </div>
+                    <div class="input-wrap" style="margin-bottom:20px">
+                        <label>Password (Min 4 chars)</label>
+                        <input type="password" id="r-pass" placeholder="Create password">
+                    </div>
+                    <button class="btn-gold" style="background-color:#00e676;color:#0a0a1e" onclick="pageDoRegister()">Create Account ✓</button>
+                    <div class="feedback" id="r-fb"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-profile">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Player Dashboard</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Home</button>
+                <button class="nav-btn" onclick="goTo('category')">🚀 Play Quiz</button>
+                <button class="nav-btn" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Scoreboard</button>
+                <button class="nav-btn anav" onclick="goTo('profile')">👤 Profile</button>
+                <button class="nav-btn" onclick="doLogout()" style="color:#ff6b6b;border-color:rgba(255,107,107,.4)">🚪 Logout</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+        <div class="page-content">
+            <div class="profile-header">
+                <div class="profile-avatar-big" id="prof-avatar">?</div>
+                <div>
+                    <h2 class="profile-name" id="prof-name">Student Name</h2>
+                    <div class="profile-username" id="prof-user">@username</div>
+                    <span class="rank-badge">PLV BSIT Scholar</span>
+                </div>
+                <div class="profile-pts-box">
+                    <div class="profile-pts" id="prof-total-pts">0</div>
+                    <div class="profile-pts-label">Total Points</div>
+                </div>
+            </div>
+
+            <h3 style="color:#f0c040;margin-bottom:12px;font-size:1.1rem;letter-spacing:1px">📊 Subject Analytics</h3>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-card-num" id="pstat-im">0</div><div class="stat-card-label">IM Max</div></div>
+                <div class="stat-card"><div class="stat-card-num" id="pstat-net">0</div><div class="stat-card-label">Net Max</div></div>
+                <div class="stat-card"><div class="stat-card-num" id="pstat-dsa">0</div><div class="stat-card-label">DSA Max</div></div>
+                <div class="stat-card"><div class="stat-card-num" id="pstat-mm">0</div><div class="stat-card-label">MM Max</div></div>
+            </div>
+
+            <h3 style="color:#f0c040;margin:24px 0 12px;font-size:1.1rem;letter-spacing:1px">📜 Recent Activities (Last 30 matches)</h3>
+            <div id="prof-history">
+                </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-about">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;">Project Details</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Home</button>
+                <button class="nav-btn" onclick="goTo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Scoreboard</button>
+                <button class="nav-btn anav" onclick="goTo('about')"><img src="About us.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">About</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+        <div class="page-content" style="max-width:800px">
+            <div style="text-align:center;margin-bottom:28px">
+                <span class="plv-badge">Pamantasan ng Lungsod ng Valenzuela</span>
+                <h2 class="page-title" style="font-size:2.2rem">Mastermind Trivia App</h2>
+                <p class="page-sub">BSIT Web Technologies Technical Project</p>
+            </div>
+
+            <div class="mission-box">
+                <strong>Project Mission:</strong> Designed specifically for IT majors, Mastermind Trivia helps students sharpen their knowledge across core subjects — Information Management, Networking, Data Structures & Algorithms, and Multimedia — while tracking growth and competing with peers. We believe trivia is not just a game — it is a pathway to <strong>deep understanding and exam readiness</strong>.
+            </div>
+
+            <p class="page-sub" style="margin-bottom:20px">Meet the Developers</p>
+            <div class="about-grid" style="margin-bottom:28px">
+                <div class="about-card">
+                    <div class="about-avatar">JR</div>
+                    <div class="about-name">Justine Rain Canilao</div>
+                    <div class="about-role" style="margin-top:5px">Lead Developer</div>
+                    <div style="color:#8888aa;font-size:0.78rem;margin-top:8px;line-height:1.5">Overall architecture, quiz logic, and integration.</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-avatar" style="background-color:#00bcd4">LL</div>
+                    <div class="about-name">Lawrence Literatus</div>
+                    <div class="about-role" style="margin-top:5px">UI / UX Designer</div>
+                    <div style="color:#8888aa;font-size:0.78rem;margin-top:8px;line-height:1.5">Visual design, layout, and user experience.</div>
+                </div>
+                <div class="about-card">
+                    <div class="about-avatar" style="background-color:#e91e63">KY</div>
+                    <div class="about-name">Kenneth Ycot</div>
+                    <div class="about-role" style="margin-top:5px">Content & Logic</div>
+                    <div style="color:#8888aa;font-size:0.78rem;margin-top:8px;line-height:1.5">Question curation, scoring, and review system.</div>
+                </div>
+            </div>
+
+            <div style="background-color:#1a1a3e;border:1px solid #333355;border-radius:12px;padding:24px;display:flex;gap:20px;flex-wrap:wrap;justify-content:center;text-align:center">
+                <div><div style="font-size:1.3rem;margin-bottom:5px">🏫</div><div style="color:#8888aa;font-size:0.82rem">PLV Campus, Valenzuela City</div></div>
+                <div><div style="font-size:1.3rem;margin-bottom:5px">📧</div><div style="color:#8888aa;font-size:0.82rem">support@plv-bsit.edu.ph</div></div>
+                <div><div style="font-size:1.3rem;margin-bottom:5px">🛠️</div><div style="color:#8888aa;font-size:0.82rem">Stack: Pure Vanilla Web Suite</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-admin">
+        <nav>
+            <span class="nav-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Admin Panel</span>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goTo('home')">← Exit Admin</button>
+                <button class="nav-btn" onclick="doLogout()" style="color:#ff6b6b;border-color:rgba(255,107,107,.4)">🚪 Logout</button>
+            </div>
+            <button class="ham-btn" onclick="openDrawer()"><span></span><span></span><span></span></button>
+        </nav>
+        <div class="page-content">
+            <h2 class="page-title">🔧 Admin Panel</h2>
+            <p class="page-sub" id="admin-welcome">Manage questions, users, and scores</p>
+            
+            <div id="admin-notif" style="display:none" class="notif-box success"></div>
+            <div class="admin-stats" id="admin-stat-cards"></div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('questions',this)">📝 Questions</button>
+                <button class="admin-tab" onclick="switchAdminTab('add',this)">➕ Add Question</button>
+                <button class="admin-tab" onclick="switchAdminTab('users',this)">👥 Users</button>
+                <button class="admin-tab" onclick="switchAdminTab('scores',this)">🏆 Scores</button>
+            </div>
+
+            <div class="admin-panel active" id="atab-questions">
+                <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
+                    <select id="admin-filter-cat" onchange="renderAdminQuestions()" style="padding:8px 12px;background-color:#1a1a3e;border:1px solid #333355;border-radius:6px;color:#f0eaff;font-size:0.85rem;cursor:pointer">
+                        <option value="all">All Subjects</option>
+                        <option value="im">Information Management</option>
+                        <option value="networking">Networking</option>
+                        <option value="dsa">Data Structure & Algorithm</option>
+                        <option value="multimedia">Multimedia</option>
+                    </select>
+                    <button class="btn-danger" style="padding:8px 14px;font-size:0.8rem;margin-left:auto" onclick="adminResetQBank()">Reset to Default Qs</button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Difficulty</th>
+                                <th>Question Text Snippet</th>
+                                <th style="width:100px;text-align:center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-questions-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-panel" id="atab-add">
+                <div style="max-width:600px;background-color:#1a1a3e;padding:24px;border-radius:12px;border:1px solid #333355">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <div class="input-wrap">
+                            <label>Subject Category</label>
+                            <select id="aq-cat">
+                                <option value="im">Information Management</option>
+                                <option value="networking">Networking</option>
+                                <option value="dsa">Data Structure & Algorithm</option>
+                                <option value="multimedia">Multimedia</option>
+                            </select>
+                        </div>
+                        <div class="input-wrap">
+                            <label>Target Phase Placement</label>
+                            <select id="aq-diff">
+                                <option value="easy">Easy (Q1-5 Context)</option>
+                                <option value="medium">Medium (Q6-10 Context)</option>
+                                <option value="hard">Hard (Q11-15 Context)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-wrap">
+                        <label>Question Prompt / Statement</label>
+                        <input type="text" id="aq-q" placeholder="e.g., What does SQL stand for?">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                        <div class="input-wrap"><label>Option A [Index 0]</label><input type="text" id="aq-o0"></div>
+                        <div class="input-wrap"><label>Option B [Index 1]</label><input type="text" id="aq-o1"></div>
+                        <div class="input-wrap"><label>Option C [Index 2]</label><input type="text" id="aq-o2"></div>
+                        <div class="input-wrap"><label>Option D [Index 3]</label><input type="text" id="aq-o3"></div>
+                    </div>
+                    <div class="input-wrap">
+                        <label>Correct Answer Target</label>
+                        <select id="aq-ans">
+                            <option value="0">Option A</option>
+                            <option value="1">Option B</option>
+                            <option value="2">Option C</option>
+                            <option value="3">Option D</option>
+                        </select>
+                    </div>
+                    <div class="input-wrap">
+                        <label>Rational Explanation (Optional)</label>
+                        <textarea id="aq-exp" placeholder="Context provided to student during final analytics evaluation..."></textarea>
+                    </div>
+                    <button class="btn-gold" onclick="adminAddQuestion()">Insert to System Pool ✓</button>
+                </div>
+            </div>
+
+            <div class="admin-panel" id="atab-users">
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Display Name</th>
+                                <th>Password Cleartext</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-panel" id="atab-scores">
+                <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+                    <button class="btn-danger" onclick="adminClearAllScores()">Clear Global Scoreboard</button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Player Account</th>
+                                <th>Subject Discipline</th>
+                                <th>Score Metric</th>
+                                <th>Accuracy Rate</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-scores-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <div class="drawer-logo"><img src="Logo.png" alt="Login Access" class="app-logo-img" style="width:20px; height:20px;"> Mastermind Navigation</div>
+            <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        </div>
+        <button class="drawer-btn" onclick="drawerGo('home')"><img src="Home.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Home Base</button>
+        <button class="drawer-btn" onclick="drawerGo('leaderboard')"><img src="Scoreboard.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;">Leaderboards</button>
+        <button class="drawer-btn" id="dn-profile" onclick="drawerGo('profile')" style="display:none">👥 My Profile Dashboard</button>
+        <button class="drawer-btn" onclick="drawerGo('about')">Credits & Mission</button>
+        <button class="drawer-btn" id="dn-login" onclick="drawerGo('login')"><img src="Login.png" alt="Login Access" class="app-logo-img" style="width:14px; height:14px;"> Account Login</button>
+        <button class="drawer-btn danger" id="dn-logout" onclick="drawerLogout()" style="display:none">🚪 Terminate Session</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
